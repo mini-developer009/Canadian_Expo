@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# 1. Handle ACME/SSL Challenges first (Keep this for production)
+RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+# 2. Redirect to HTTPS (COMMENT THIS OUT if you don't have SSL on localhost)
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^/?(.*) https://%{SERVER_NAME}/$1 [R,L]
+
+# 3. Route everything else to index.php if the file/folder doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?req_prms=$1 [L,QSA]
